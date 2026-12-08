@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Учет ТС</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#172d43">
+
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+</head>
+
+<body>
+
+    <header>
+        <h1>Учёт загруженных ТС</h1>
+        <p>Панель управления транспортом</p>
+        <p > Сегодня:
+            <span id="current-date"></span>
+        </p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Учёт загруженного транспорта</h2>
+
+            <div class="summary">
+                <p id="total-count">Всего загружено: 0 ТС</p>
+            </div>
+
+            <!-- выбор направления -->
+
+            <div class="add-transport">
+
+            <h3>Добавить транспорт</h3>
+
+            <select id="direction-select">
+                <option value="">Выберите направление</option>
+            </select>
+
+            <button id="add-transport-btn">Добавить 1 ТС</button>
+
+            <button id="undo-btn" disabled>Отменить последнее действие</button>
+
+            </div>
+
+                <!--Добавление нового направления  -->
+
+                <div class="new-direction">
+
+                    <h3>Новое направление</h3>
+
+                    <input type="text" id="new-direction-input" placeholder="Введите название города">
+                    <button id="add-direction-btn">Добавить направление</button>
+
+                </div>
+
+
+            <h3>Направления</h3>
+
+            <div id="directions-list">
+                <!-- Здесь JavaScript будет создавать список -->
+            </div>
+     
+<div class="report-section">
+
+    <h3>Текстовый отчёт</h3>
+
+    <textarea
+        id="report-text"
+        rows="8"
+        placeholder="Здесь появится отчёт..."
+    ></textarea>
+
+    <button id="generate-report-btn">
+        Сформировать отчёт
+    </button>
+
+    <button id="save-report-btn">
+        Сохранить отчёт
+    </button>
+
+    <button id="copy-report-btn">Копировать отчет</button>
+    <p id="copy-status" role="status"></p>
+
+</div>
+
+
+
+<div class="report-history-section">
+
+    <h3>История отчётов</h3>
+
+    <!-- Управление календарём -->
+
+    <div class="calendar-controls">
+
+        <button id="prev-month-btn">❮</button>
+
+        <span id="calendar-month-label"></span>
+
+        <button id="next-month-btn">❯</button>
+
+    </div>
+
+    <!-- Дни недели -->
+
+    <div class="calendar-weekdays">
+        <span>Пн</span>
+        <span>Вт</span>
+        <span>Ср</span>
+        <span>Чт</span>
+        <span>Пт</span>
+        <span>Сб</span>
+        <span>Вс</span>
+    </div>
+
+    <!-- Дни календаря -->
+
+    <div id="calendar-days"></div>
+
+    <button id="show-all-reports-btn">
+        Показать все отчёты
+    </button>
+
+    <p id="history-filter-label"></p>
+
+    <!-- Список сохранённых отчётов -->
+
+    <div id="report-history"></div>
+
+    <!-- Просмотр сохранённого отчёта -->
+
+    <textarea
+        id="archive-preview"
+        rows="8"
+        readonly
+        placeholder="Выберите сохранённый отчёт"
+    ></textarea>
+
+</div>
+
+
+
+<!-- Месячная статистика -->
+
+<div class="statistics-section">
+
+    <h3>Статистика за месяц</h3>
+
+    <label for="statistics-month">
+        Выберите месяц:
+    </label>
+
+    <input type="month" id="statistics-month">
+
+    <p id="monthly-total">
+        Всего за месяц: 0 ТС
+    </p>
+
+    <div id="monthly-directions"></div>
+
+</div>
+
+
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
