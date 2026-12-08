@@ -1,0 +1,599 @@
+
+/* ======================================
+   1. ЦВЕТОВАЯ ПАЛИТРА И ПЕРЕМЕННЫЕ
+====================================== */
+
+:root {
+    --primary: #172d43;
+    --primary-hover: #254762;
+
+    --success: #246b50;
+    --background: #eef2f6;
+    --surface: #ffffff;
+    --surface-light: #f5f7fa;
+
+    --text: #172d43;
+    --text-secondary: #64748b;
+    --border: #dce3eb;
+
+    --radius: 12px;
+    --shadow: 0 3px 12px rgba(23, 45, 67, 0.06);
+}
+
+
+/* ======================================
+   2. ОБЩИЕ НАСТРОЙКИ
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h2, h3, p {
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+
+/* ======================================
+   3. ВЕРХНЯЯ ПАНЕЛЬ
+====================================== */
+
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 23px;
+}
+
+header p {
+    margin: 4px 0;
+    font-size: 14px;
+    color: #b7c9d8;
+}
+
+#current-date {
+    color: white;
+    font-weight: 600;
+}
+
+
+/* ======================================
+   4. ОСНОВНАЯ ОБЛАСТЬ
+====================================== */
+
+main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 12px;
+}
+
+main > section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+main > section > h2,
+main > section > h3 {
+    margin: 0;
+}
+
+
+/* ======================================
+   5. ОБЩИЙ СЧЁТЧИК
+====================================== */
+
+.summary {
+    background-color: var(--surface);
+    border-left: 5px solid var(--success);
+    padding: 22px 18px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+#total-count {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ======================================
+   6. ОБЩИЕ СТИЛИ КНОПОК
+====================================== */
+
+button {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background-color: var(--primary);
+    color: white;
+
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    transition:
+        background-color 0.15s,
+        transform 0.15s;
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (hover: hover) {
+    button:hover:not(:disabled) {
+        background-color: var(--primary-hover);
+    }
+}
+
+
+/* ======================================
+   7. ПОЛЯ ВВОДА
+====================================== */
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background-color: var(--surface-light);
+    color: var(--text);
+
+    font: inherit;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    outline: 2px solid #b8cce0;
+    outline-offset: 1px;
+}
+
+button:focus-visible {
+    outline: 3px solid #6296c9;
+    outline-offset: 2px;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* ======================================
+   8. ОБЩЕЕ ОФОРМЛЕНИЕ РАЗДЕЛОВ
+====================================== */
+
+.add-transport,
+.new-direction,
+.report-section,
+.report-history-section,
+.statistics-section {
+    min-width: 0;
+
+    background-color: var(--surface);
+
+    padding: 18px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+
+/* ======================================
+   9. ДОБАВЛЕНИЕ ТРАНСПОРТА
+====================================== */
+
+.add-transport,
+.new-direction {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-transport h3,
+.new-direction h3 {
+    margin-bottom: 2px;
+}
+
+#add-transport-btn {
+    background-color: var(--success);
+}
+
+#undo-btn {
+    background-color: transparent;
+    border-color: var(--border);
+    color: var(--text);
+}
+
+
+/* ======================================
+   10. СПИСОК НАПРАВЛЕНИЙ
+====================================== */
+
+#directions-list {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 4px 14px;
+
+    box-shadow: var(--shadow);
+}
+
+.direction-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.direction-item:last-child {
+    border-bottom: none;
+}
+
+.direction-item span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.direction-item button {
+    flex-shrink: 0;
+
+    width: 44px;
+    height: 44px;
+    padding: 0;
+
+    font-size: 23px;
+}
+
+.direction-item button:first-of-type {
+    background-color: var(--surface-light);
+    border-color: var(--border);
+    color: var(--primary);
+}
+
+
+/* ======================================
+   11. ТЕКСТОВЫЙ ОТЧЁТ
+====================================== */
+
+.report-section {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.report-section h3 {
+    margin-bottom: 2px;
+}
+
+#report-text {
+    min-height: 220px;
+    line-height: 1.6;
+}
+
+#save-report-btn {
+    background-color: var(--success);
+}
+
+#copy-report-btn {
+    background-color: var(--surface-light);
+    border-color: var(--border);
+    color: var(--primary);
+}
+
+#copy-status {
+    min-height: 21px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* ======================================
+   12. УПРАВЛЕНИЕ КАЛЕНДАРЁМ
+====================================== */
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-bottom: 16px;
+}
+
+.calendar-controls button {
+    width: 44px;
+    padding: 0;
+
+    background-color: var(--surface-light);
+    border-color: var(--border);
+    color: var(--primary);
+}
+
+#calendar-month-label {
+    font-weight: 700;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+
+/* ======================================
+   13. СЕТКА КАЛЕНДАРЯ
+====================================== */
+
+.calendar-weekdays,
+#calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    text-align: center;
+}
+
+.calendar-weekdays {
+    margin-bottom: 8px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#calendar-days button {
+    min-width: 0;
+    min-height: 44px;
+
+    padding: 0;
+
+    background-color: var(--surface-light);
+    border-color: var(--border);
+    color: var(--text);
+
+    font-size: 13px;
+}
+
+#calendar-days .has-reports {
+    background-color: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+#calendar-days .selected-day {
+    background-color: var(--primary);
+    color: white;
+
+    outline: 2px solid #6296c9;
+    outline-offset: 1px;
+}
+
+#calendar-days .has-reports.selected-day {
+    background-color: var(--success);
+}
+
+#show-all-reports-btn {
+    width: 100%;
+    margin-top: 16px;
+
+    background-color: var(--surface-light);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+
+/* ======================================
+   14. ИСТОРИЯ ОТЧЁТОВ
+====================================== */
+
+#history-filter-label {
+    margin: 18px 0 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+#report-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+#report-history > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface-light);
+}
+
+#report-history p {
+    margin: 0;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+#report-history button {
+    font-size: 13px;
+}
+
+#archive-preview {
+    margin-top: 16px;
+    min-height: 180px;
+}
+
+
+/* ======================================
+   15. МЕСЯЧНАЯ СТАТИСТИКА
+====================================== */
+
+.statistics-section label {
+    display: block;
+
+    margin-bottom: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+#monthly-total {
+    margin: 16px 0;
+    padding: 16px;
+
+    background-color: var(--surface-light);
+    border-radius: 8px;
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+#monthly-directions > div {
+    padding: 12px 4px;
+    border-bottom: 1px solid var(--border);
+
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#monthly-directions > div:last-child {
+    border-bottom: none;
+}
+
+
+/* ======================================
+   16. АДАПТАЦИЯ ДЛЯ КОМПЬЮТЕРОВ
+====================================== */
+
+@media (min-width: 900px) {
+
+    header {
+        padding: 30px 24px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    main {
+        margin: 28px auto;
+        padding: 0 24px;
+    }
+
+    main > section {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: 20px;
+        align-items: start;
+    }
+
+    main > section > h2,
+    main > section > h3,
+    .summary,
+    #directions-list,
+    .report-section {
+        grid-column: 1 / -1;
+    }
+
+    .add-transport,
+    .new-direction,
+    .report-section,
+    .report-history-section,
+    .statistics-section {
+        padding: 24px;
+    }
+
+    #total-count {
+        font-size: 30px;
+    }
+
+    .direction-item span {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ======================================
+   17. НАСТРОЙКИ ДВИЖЕНИЯ
+====================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    button {
+        transition: none;
+    }
+
+    button:active:not(:disabled) {
+        transform: none;
+    }
+
+}
